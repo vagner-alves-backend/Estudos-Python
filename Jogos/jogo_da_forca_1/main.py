@@ -84,6 +84,12 @@ def move (history: list) -> str:
 
     return char
 
+def check_win (lyrics: list[str], reference_words: str) -> tuple[str, bool] :
+    words = ''.join(lyrics)
+    if words.lower() == reference_words.lower() :
+        return words, False
+    return words, True
+
 
 def main () -> None :
     terminal_size = shutil.get_terminal_size().columns
@@ -114,6 +120,7 @@ def main () -> None :
         erros = 0
         if_found = False
         victory = False
+        reference_words = ''
         char_history = ''
         clear()
         while True :
@@ -132,14 +139,21 @@ def main () -> None :
             print (']\n')
 
             print('\t\t', end='')
+
+            '''
             victory = False
             for i in image :
                 print (f' {i}', end='')
                 if i == '-' :
                     victory = True
+            '''
+
+            reference_words, victory = check_win (image, words)
+            reference_words = reference_words.replace('', ' ')
+            print (f'\n\t\t{reference_words}')
 
             if not victory :
-                print ('\t\t\t\tVictory')
+                print (f'{'\t'*6}Victory')
                 break
             
             if_found, image, char_history = write_word (words, move(history), image)
